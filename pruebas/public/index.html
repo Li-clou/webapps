@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi servidor Express</title>
+</head>
+<body>
+
+  <h1>Pruebas con Express</h1>
+
+  <!-- Papitas -->
+  <button onclick="getPapitas()">Ver Papitas</button>
+
+  <!-- Sabritas -->
+  <br><br>
+  <input type="text" id="nombreSabritas" placeholder="Nombre de las papitas">
+  <button onclick="getSabritas()">Ver Sabritas</button>
+
+  <!-- POST Nombre -->
+  <br><br>
+  <input type="text" id="nombre" placeholder="Nombre">
+  <input type="number" id="edad" placeholder="Edad">
+  <button onclick="enviarNombre()">Enviar Nombre</button>
+
+  <h3 id="respuesta"></h3>
+
+  <script>
+    async function getPapitas() {
+      const res = await fetch('/Papitas');
+      const data = await res.text();
+      document.getElementById("respuesta").innerText = data;
+    }
+
+    async function getSabritas() {
+      const nombre = document.getElementById("nombreSabritas").value;
+      const res = await fetch(`/Sabritas?nombre=${nombre}`);
+      const data = await res.text();
+      document.getElementById("respuesta").innerText = data;
+    }
+
+    async function enviarNombre() {
+      const nombre = document.getElementById("nombre").value;
+      const edad = document.getElementById("edad").value;
+
+      const res = await fetch('/Nombre', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ nombre, edad })
+      });
+
+      const data = await res.text();
+      document.getElementById("respuesta").innerText = data;
+    }
+  </script>
+
+</body>
+</html>
